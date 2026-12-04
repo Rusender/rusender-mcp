@@ -11,6 +11,8 @@
   ротация секрета и тест вебхука, тарифы и квоты. Транзакционные инструменты
   `external_mail_*` заменены на `emails_*` и `sending_keys_*`.
 - `rusender-account-report`: ключи отправки читаются через `public_sending_keys_list`.
+- README, `docs/connect.md`, `clients/README.md`, SECURITY: кроме OAuth 2.1 описано
+  подключение по API-ключу RuSender (заголовок `Authorization: Bearer`).
 - Навыки работают одной версией и в Claude, и в ChatGPT. Отчётные навыки выбирают способ
   выдачи по доступным инструментам: публикация артефакта (как раньше в Claude), HTML-файл
   (ChatGPT с анализом данных, Claude Code) или отчёт в чате. Ветка публикации для Claude

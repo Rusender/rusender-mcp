@@ -13,7 +13,7 @@ MCP-сервер [RuSender](https://rusender.ru/) и готовые агентс
      Готово. Рассылка отправлена 4 218 подписчикам, доставка 100%.
 ```
 RuSender is a Russian email marketing platform. This plugin connects
-Claude to your RuSender account via a remote MCP server (OAuth, no API keys) and bundles 10 skills for campaign creation, campaign and account reports, A/B tests, send timelines and cleanup. A free RuSender account is enough to connect; sending real emails requires a verified sender or domain; everything else talks only to `mcp.rusender.ru`.
+Claude to your RuSender account via a remote MCP server (OAuth 2.1 or a RuSender API key) and bundles 10 skills for campaign creation, campaign and account reports, A/B tests, send timelines and cleanup. A free RuSender account is enough to connect; sending real emails requires a verified sender or domain; everything else talks only to `mcp.rusender.ru`.
 
 ## Быстрый старт
 
@@ -24,7 +24,9 @@ Claude to your RuSender account via a remote MCP server (OAuth, no API keys) and
    https://mcp.rusender.ru/mcp
    ```
 
-3. Авторизуйтесь через OAuth в аккаунте RuSender. API-ключи копировать и хранить не нужно.
+3. Авторизуйтесь через OAuth в аккаунте RuSender — ключи копировать не нужно. Если клиент
+   не поддерживает OAuth (например, Yandex AI Studio), подключитесь по API-ключу RuSender,
+   см. [`docs/connect.md`](docs/connect.md#по-api-ключу).
 4. Дайте первую команду: «Покажи статистику по последним рассылкам».
 
 Готовые конфиги для популярных клиентов лежат в [`clients/`](clients/).
@@ -37,7 +39,7 @@ Claude to your RuSender account via a remote MCP server (OAuth, no API keys) and
 |---|---|
 | **URL сервера** | `https://mcp.rusender.ru/mcp` |
 | **Транспорт** | Remote HTTP, ничего разворачивать не нужно |
-| **Авторизация** | OAuth через аккаунт RuSender |
+| **Авторизация** | OAuth 2.1 через аккаунт RuSender или API-ключ RuSender |
 | **Стоимость** | Подключение бесплатное. На бесплатном тарифе — до 100 отправок по API и рассылки по базе до 500 контактов |
 | **Поддержка** | На стороне RuSender, [24/7](https://rusender.ru/support/) |
 | **Инструментов** | 107, список в [`docs/tools.md`](docs/tools.md) |
@@ -94,8 +96,10 @@ Claude API они не подходят: там песочница без сет
 ## Безопасность
 
 Доступ выдаётся через OAuth и отзывается в любой момент в настройках аккаунта RuSender.
-Набор разрешённых инструментов вы определяете сами на стороне клиента. Секретов в этом
-репозитории нет, и класть их сюда не нужно: авторизация проходит без ручного ввода ключей.
+При подключении по API-ключу доступ ограничен разрешениями ключа, а отзывается он удалением
+ключа в разделе «Интеграции → API». Набор разрешённых инструментов вы также определяете
+на стороне клиента. Секретов в этом репозитории нет, и класть их сюда не нужно: API-ключ
+хранится только в настройках вашего клиента.
 
 Навык rusender-japanese-style при сборке письма запрашивает текущую погоду в городе получателя у сервиса Open-Meteo (api.open-meteo.com, geocoding-api.open-meteo.com). Другие навыки обращаются только к MCP-серверу RuSender.
 
