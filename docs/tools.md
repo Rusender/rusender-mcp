@@ -1,6 +1,6 @@
 # Инструменты MCP-сервера RuSender
 
-83 инструментов, сгруппированных по разделам. Имена приведены без префикса сервера —
+107 инструментов, сгруппированных по разделам. Имена приведены без префикса сервера —
 префикс назначается клиентом при подключении и может меняться, поэтому в навыках и
 скриптах его не стоит хардкодить.
 
@@ -14,6 +14,8 @@
 | `public_campaigns_update` | Обновить черновик |
 | `public_campaigns_delete` | Удалить черновик |
 | `public_campaigns_schedule` | Запустить черновик: отправка на модерацию и в очередь |
+| `public_campaigns_pause` | Приостановить идущую отправку (уже переданные письма не отзываются) |
+| `public_campaigns_resume` | Продолжить приостановленную отправку |
 | `public_campaigns_archive` | Убрать завершённую кампанию в архив |
 | `public_campaigns_unarchive` | Вернуть кампанию из архива |
 | `public_campaigns_ab_test_preview` | Как распределятся контакты между вариантами A/B |
@@ -21,6 +23,15 @@
 | `public_campaigns_get_activity` | Открытия и клики по периодам |
 | `public_campaigns_get_link_clicks` | Клики в разбивке по ссылкам |
 | `public_campaigns_get_stats_by_domains` | Статистика по почтовым системам получателей |
+| `public_campaigns_recipients` | Получатели кампании с фильтром по статусу и SMTP-ответом для ошибок |
+
+## Темы рассылок (campaign topics)
+
+| Инструмент | Что делает |
+|---|---|
+| `public_campaign_topics_list` | Темы рассылок аккаунта (их видят подписчики на странице отписки) |
+| `public_campaign_topics_get_by_id` | Тема по ID |
+| `public_campaign_topics_update` | Переименовать тему |
 
 ## Контакты (contacts)
 
@@ -37,6 +48,9 @@
 | `public_contacts_statistics` | Сводная статистика по базе |
 | `public_contacts_api_sending_history` | История транзакционных отправок |
 | `public_contacts_distribution_sending_history` | История отправок в рассылках |
+| `public_contacts_file_imports_create` | Импорт из файла, шаг 1: превью строк и переменные списка |
+| `public_contacts_file_imports_start` | Импорт из файла, шаг 2: сопоставление колонок и запуск |
+| `public_contacts_file_imports_get_by_id` | Статус и итоги импорта из файла |
 
 ## Списки (lists)
 
@@ -65,6 +79,7 @@
 | `public_segments_create` | Создать сегмент с произвольным набором условий |
 | `public_segments_update` | Обновить сегмент |
 | `public_segments_list_filters` | Какие поля доступны для условий |
+| `public_segments_list_filter_values` | Значения для условий со справочником (почтовые системы) |
 
 ## Переменные (variables)
 
@@ -83,6 +98,7 @@
 | `public_templates_get_by_id` | Шаблон с HTML-содержимым |
 | `public_templates_create` | Создать HTML-шаблон |
 | `public_templates_update` | Обновить HTML-шаблон |
+| `public_templates_delete` | Удалить шаблон |
 | `public_templates_list` | Устаревший вариант списка, оставлен для совместимости |
 
 ## Отправители и домены
@@ -98,18 +114,36 @@
 | `public_domains_create` | Добавить домен и сгенерировать DKIM, SPF, DMARC |
 | `public_domains_verify` | Проверить DNS-записи домена |
 | `public_domains_delete` | Удалить неподтверждённый домен |
+| `public_domains_set_return_path` | Свой Return-Path (bounce-домен) на поддомене |
+| `public_domains_delete_return_path` | Вернуть Return-Path по умолчанию |
+| `public_domains_set_tracking` | Свой поддомен для ссылок, пикселя и отписки |
+| `public_domains_delete_tracking` | Отключить трекинговый поддомен |
 
 ## Транзакционные письма
 
 | Инструмент | Что делает |
 |---|---|
-| `public_external_mail_send` | Отправить письмо через сендинг-ключ |
-| `public_external_mail_send_by_template` | Отправить письмо по сохранённому шаблону |
-| `public_external_mail_keys_list` | Сендинг-ключи аккаунта |
-| `public_external_mail_keys_get_by_id` | Ключ по ID |
-| `public_external_mail_keys_create` | Создать ключ для подтверждённого домена |
-| `public_external_mail_keys_update` | Переименовать ключ |
-| `public_external_mail_keys_delete` | Удалить ключ |
+| `public_emails_send` | Отправить письмо: HTML, текст или сохранённый шаблон, с вложениями |
+| `public_emails_list` | Отправленные транзакционные письма со статусами получателей |
+| `public_emails_get` | Письмо по ID: статус каждого получателя и первые события |
+| `public_emails_list_recipients` | Поиск по истории отправок: строка на получателя, фильтры по ключу, статусу, датам |
+| `public_emails_get_recipient` | Доставка одному получателю, включая SMTP-ответ |
+| `public_emails_get_recipient_events` | Все события получателя: открытия, клики, итоговый статус |
+| `public_sending_keys_list` | Сендинг-ключи аккаунта |
+| `public_sending_keys_get` | Ключ по ID |
+| `public_sending_keys_create` | Создать ключ для подтверждённого домена (включается после модерации) |
+| `public_sending_keys_update` | Переименовать, сделать ключом по умолчанию, настроить трекинг |
+| `public_sending_keys_delete` | Удалить ключ |
+| `public_sending_keys_get_stats` | Агрегированная статистика ключа за период |
+
+## Файлы (files)
+
+| Инструмент | Что делает |
+|---|---|
+| `public_files_upload_sessions_create` | Сессия загрузки: вложения или файл базы для импорта |
+| `public_files_upload_sessions_get` | Статус сессии загрузки и ID загруженных файлов |
+| `public_files_list` | Загруженные файлы, поиск по имени |
+| `public_files_get_by_id` | Метаданные файла |
 
 ## Папки, вебхуки, цепочки
 
@@ -126,7 +160,16 @@
 | `public_webhooks_get_by_id` | Вебхук по ID |
 | `public_webhooks_create` | Создать вебхук |
 | `public_webhooks_update` | Частично обновить вебхук |
+| `public_webhooks_delete` | Удалить вебхук |
+| `public_webhooks_rotate_secret` | Выпустить новый секрет подписи |
+| `public_webhooks_test` | Отправить тестовое событие на URL вебхука |
 | `public_chains_trigger` | Запустить активную цепочку писем для контакта |
+
+## Аккаунт
+
+| Инструмент | Что делает |
+|---|---|
+| `public_me_billing_get` | Тарифы и остатки квот: рассылки и транзакционные письма |
 
 ---
 

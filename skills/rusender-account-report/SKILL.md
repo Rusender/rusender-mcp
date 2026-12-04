@@ -43,7 +43,7 @@ metadata:
 RuSender по именам. Если ассистент подгружает инструменты по запросу (например, через
 ToolSearch), загрузи их этим способом:
 `public_contacts_statistics`, `public_campaigns_list`, `public_lists_list`, `public_domains_list`,
-`public_senders_list`, `public_external_mail_keys_list`, `public_webhooks_list`,
+`public_senders_list`, `public_sending_keys_list`, `public_webhooks_list`,
 `public_segments_list`, `public_folders_list`, `public_templates_list_v2`.
 Цепочки — mailchain (`listChains`), если подключён.
 

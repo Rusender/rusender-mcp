@@ -40,7 +40,7 @@ Claude to your RuSender account via a remote MCP server (OAuth, no API keys) and
 | **Авторизация** | OAuth через аккаунт RuSender |
 | **Стоимость** | Подключение бесплатное. На бесплатном тарифе — до 100 отправок по API и рассылки по базе до 500 контактов |
 | **Поддержка** | На стороне RuSender, [24/7](https://rusender.ru/support/) |
-| **Инструментов** | 83, список в [`docs/tools.md`](docs/tools.md) |
+| **Инструментов** | 107, список в [`docs/tools.md`](docs/tools.md) |
 
 ## Что умеет
 
