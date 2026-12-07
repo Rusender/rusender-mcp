@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "rusender": {
-      "type": "http",
-      "url": "https://mcp.rusender.ru/mcp"
-    }
-  }
-}
