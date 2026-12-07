@@ -13,7 +13,7 @@ MCP-сервер [RuSender](https://rusender.ru/) и готовые агентс
      Готово. Рассылка отправлена 4 218 подписчикам, доставка 100%.
 ```
 RuSender is a Russian email marketing platform. This plugin connects
-Claude to your RuSender account via a remote MCP server (OAuth 2.1 or a RuSender API key) and bundles 8 skills for campaign creation, campaign and account reports, A/B tests, send timelines and cleanup. A free RuSender account is enough to connect; sending real emails requires a verified sender or domain; everything else talks only to `mcp.rusender.ru`.
+Claude to your RuSender account via a remote MCP server (OAuth 2.1 or a RuSender API key) and bundles 10 skills for campaign creation, campaign and account reports, A/B tests, send timelines and cleanup. A free RuSender account is enough to connect; sending real emails requires a verified sender or domain; everything else talks only to `mcp.rusender.ru`.
 
 ## Быстрый старт
 
@@ -78,6 +78,8 @@ Claude to your RuSender account via a remote MCP server (OAuth 2.1 or a RuSender
 | [rusender-campaign-cleanup](skills/rusender-campaign-cleanup/) | Архивирует заблокированные и отклонённые модератором рассылки | [ZIP](https://github.com/Rusender/rusender-mcp/releases/download/skills-latest/rusender-campaign-cleanup.zip) |
 | [rusender-campaign-create](skills/rusender-campaign-create/) | Создание рассылки по шагам: отправитель, домен, списки, шаблон, темы | [ZIP](https://github.com/Rusender/rusender-mcp/releases/download/skills-latest/rusender-campaign-create.zip) |
 | [rusender-key-dashboard](skills/rusender-key-dashboard/) | Дашборд по транзакционному ключу: доставляемость, OR и CTR, ошибки, тематики | [ZIP](https://github.com/Rusender/rusender-mcp/releases/download/skills-latest/rusender-key-dashboard.zip) |
+| [rusender-send-date-oracle](skills/rusender-send-date-oracle/) | Шуточный оракул: дата отправки по нумерологии, фазе Луны и дню недели | [ZIP](https://github.com/Rusender/rusender-mcp/releases/download/skills-latest/rusender-send-date-oracle.zip) |
+| [rusender-japanese-style](skills/rusender-japanese-style/) | Письмо в японском стиле: сезонная палитра, погода в городе получателя, хайку | [ZIP](https://github.com/Rusender/rusender-mcp/releases/download/skills-latest/rusender-japanese-style.zip) |
 
 Установка и подробности — [`skills/README.md`](skills/README.md).
 Архивы собираются автоматически из папок навыков, ссылки всегда отдают актуальную версию.
@@ -98,6 +100,8 @@ Claude API они не подходят: там песочница без сет
 ключа в разделе «Интеграции → API». Набор разрешённых инструментов вы также определяете
 на стороне клиента. Секретов в этом репозитории нет, и класть их сюда не нужно: API-ключ
 хранится только в настройках вашего клиента.
+
+Навык rusender-japanese-style при сборке письма запрашивает текущую погоду в городе получателя у сервиса Open-Meteo (api.open-meteo.com, geocoding-api.open-meteo.com). Другие навыки обращаются только к MCP-серверу RuSender.
 
 ## Ссылки
 
