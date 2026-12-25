@@ -126,15 +126,15 @@
 | `public_emails_send` | Отправить письмо: HTML, текст или сохранённый шаблон, с вложениями |
 | `public_emails_list` | Отправленные транзакционные письма со статусами получателей |
 | `public_emails_get` | Письмо по ID: статус каждого получателя и первые события |
-| `public_emails_list_recipients` | Поиск по истории отправок: строка на получателя, фильтры по ключу, статусу, датам |
+| `public_emails_list_recipients` | Поиск по истории отправок: строка на получателя, фильтры по потоку, статусу, датам |
 | `public_emails_get_recipient` | Доставка одному получателю, включая SMTP-ответ |
 | `public_emails_get_recipient_events` | Все события получателя: открытия, клики, итоговый статус |
-| `public_sending_keys_list` | Сендинг-ключи аккаунта |
-| `public_sending_keys_get` | Ключ по ID |
-| `public_sending_keys_create` | Создать ключ для подтверждённого домена (включается после модерации) |
-| `public_sending_keys_update` | Переименовать, сделать ключом по умолчанию, настроить трекинг |
-| `public_sending_keys_delete` | Удалить ключ |
-| `public_sending_keys_get_stats` | Агрегированная статистика ключа за период |
+| `public_sending_keys_list` | Потоки отправки аккаунта (в API — `sending keys`) |
+| `public_sending_keys_get` | Поток по ID |
+| `public_sending_keys_create` | Создать поток для подтверждённого домена (сразу готов к отправке) |
+| `public_sending_keys_update` | Переименовать, сделать основным потоком домена, настроить трекинг и One-Click Unsubscribe |
+| `public_sending_keys_delete` | Удалить поток |
+| `public_sending_keys_get_stats` | Агрегированная статистика потока за период |
 
 ## Файлы (files)
 

@@ -55,10 +55,10 @@ Claude to your RuSender account via a remote MCP server (OAuth 2.1 or a RuSender
 **Аналитика.** Итоги кампании, воронка, динамика открытий по дням, разбивка по почтовым
 системам, клики по ссылкам, история отправок.
 
-**Инфраструктура.** Домены и DNS-записи (DKIM, SPF, DMARC), отправители, ключи для
-транзакционных писем, вебхуки, папки кампаний.
+**Инфраструктура.** Домены и DNS-записи (DKIM, SPF, DMARC), отправители, потоки
+отправки по API и SMTP, вебхуки, папки кампаний.
 
-**Транзакционные письма.** Отправка одиночных писем и писем по шаблону через сендинг-ключ.
+**Транзакционные письма.** Отправка одиночных писем и писем по шаблону через поток отправки.
 
 Полный список инструментов с описаниями — [`docs/tools.md`](docs/tools.md).
 Примеры промптов — [`docs/prompts.md`](docs/prompts.md).
@@ -77,7 +77,7 @@ Claude to your RuSender account via a remote MCP server (OAuth 2.1 or a RuSender
 | [rusender-campaign-timeline](skills/rusender-campaign-timeline/) | Таймлайн отправок: что и когда уходило, по какому списку и с каким результатом | [ZIP](https://github.com/Rusender/rusender-mcp/releases/download/skills-latest/rusender-campaign-timeline.zip) |
 | [rusender-campaign-cleanup](skills/rusender-campaign-cleanup/) | Архивирует заблокированные и отклонённые модератором рассылки | [ZIP](https://github.com/Rusender/rusender-mcp/releases/download/skills-latest/rusender-campaign-cleanup.zip) |
 | [rusender-campaign-create](skills/rusender-campaign-create/) | Создание рассылки по шагам: отправитель, домен, списки, шаблон, темы | [ZIP](https://github.com/Rusender/rusender-mcp/releases/download/skills-latest/rusender-campaign-create.zip) |
-| [rusender-key-dashboard](skills/rusender-key-dashboard/) | Дашборд по транзакционному ключу: доставляемость, OR и CTR, ошибки, тематики | [ZIP](https://github.com/Rusender/rusender-mcp/releases/download/skills-latest/rusender-key-dashboard.zip) |
+| [rusender-key-dashboard](skills/rusender-key-dashboard/) | Дашборд по потоку отправки: доставляемость, OR и CTR, ошибки, тематики | [ZIP](https://github.com/Rusender/rusender-mcp/releases/download/skills-latest/rusender-key-dashboard.zip) |
 
 Установка и подробности — [`skills/README.md`](skills/README.md).
 Архивы собираются автоматически из папок навыков, ссылки всегда отдают актуальную версию.
@@ -95,7 +95,7 @@ Claude API они не подходят: там песочница без сет
 
 Доступ выдаётся через OAuth и отзывается в любой момент в настройках аккаунта RuSender.
 При подключении по API-ключу доступ ограничен разрешениями ключа, а отзывается он удалением
-ключа в разделе «Интеграции → API». Набор разрешённых инструментов вы также определяете
+ключа в разделе «API и SMTP → API-ключи». Набор разрешённых инструментов вы также определяете
 на стороне клиента. Секретов в этом репозитории нет, и класть их сюда не нужно: API-ключ
 хранится только в настройках вашего клиента.
 
