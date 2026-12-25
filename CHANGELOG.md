@@ -10,6 +10,9 @@
   (было 532 КиБ). Оба навыка сохранены в ветке `archive/fun-skills`. Навыков стало 8.
 
 ### Изменено
+- Описание `public_contacts_subscribe_back` уточнено: инструмент отменяет только отписку, которую
+  поставил сам отправитель. `docs/tools.md` приведён к серверу: 106 инструментов, без
+  `public_chains_trigger`. Плагин Claude 1.0.5.
 - Ключи отправки в интерфейсе RuSender теперь называются потоками: переименованы в навыках,
   README и `docs/`. Имена инструментов `sending_keys_*` и папка `rusender-key-dashboard` прежние.
 - `rusender-key-dashboard` (1.2.0) переведён на `public_sending_keys_*` и
